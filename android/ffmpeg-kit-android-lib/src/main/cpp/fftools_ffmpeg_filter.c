@@ -950,10 +950,17 @@ static int configure_input_video_filter(FilterGraph *fg, InputFilter *ifilter,
     // TODO: insert hwaccel enabled filters like transpose_vaapi into the graph
     if (ist->autorotate && !(desc->flags & AV_PIX_FMT_FLAG_HWACCEL)) {
         int32_t *displaymatrix = ifilter->displaymatrix;
+        int32_t tmp_displaymatrix[9];
         double theta;
 
-        if (!displaymatrix)
-            displaymatrix = (int32_t *)av_stream_get_side_data(ist->st, AV_PKT_DATA_DISPLAYMATRIX, NULL);
+        if (!displaymatrix) {
+            AVDictionaryEntry *e = av_dict_get(ist->st->metadata, "rotate", NULL, 0);
+            if (e && e->value) {
+                int angle = atoi(e->value);
+                av_display_rotation_set(tmp_displaymatrix, angle);
+                displaymatrix = tmp_displaymatrix;
+            }
+        }
         theta = get_rotation(displaymatrix);
 
         if (fabs(theta - 90) < 1.0) {

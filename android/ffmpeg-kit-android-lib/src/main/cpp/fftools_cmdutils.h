@@ -111,12 +111,12 @@ void register_exit(void (*cb)(int ret));
  *       library functions can return both, so call this only
  *       with AVERROR(EFOO) of your own.
  */
-void report_and_exit(int ret) av_noreturn;
+av_noreturn void report_and_exit(int ret);
 
 /**
  * Wraps exit with a program-specific cleanup routine.
  */
-void exit_program(int ret) av_noreturn;
+av_noreturn void exit_program(int ret);
 
 /**
  * Initialize dynamic library loading

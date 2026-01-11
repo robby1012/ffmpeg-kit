@@ -314,8 +314,10 @@ static void print_codec(const AVCodec *c)
         av_log(NULL, AV_LOG_ERROR, "delay ");
     if (c->capabilities & AV_CODEC_CAP_SMALL_LAST_FRAME)
         av_log(NULL, AV_LOG_ERROR, "small ");
+#ifdef AV_CODEC_CAP_SUBFRAMES
     if (c->capabilities & AV_CODEC_CAP_SUBFRAMES)
         av_log(NULL, AV_LOG_ERROR, "subframes ");
+#endif
     if (c->capabilities & AV_CODEC_CAP_EXPERIMENTAL)
         av_log(NULL, AV_LOG_ERROR, "exp ");
     if (c->capabilities & AV_CODEC_CAP_CHANNEL_CONF)
@@ -855,7 +857,7 @@ int show_filters(void *optctx, const char *opt, const char *arg)
         av_log(NULL, AV_LOG_ERROR, " %c%c%c %-17s %-10s %s\n",
                filter->flags & AVFILTER_FLAG_SUPPORT_TIMELINE ? 'T' : '.',
                filter->flags & AVFILTER_FLAG_SLICE_THREADS    ? 'S' : '.',
-               filter->process_command                        ? 'C' : '.',
+               '.',
                filter->name, descr, filter->description);
     }
 #else
@@ -1002,7 +1004,7 @@ int show_pix_fmts(void *optctx, const char *opt, const char *arg)
 #endif
 
     while ((pix_desc = av_pix_fmt_desc_next(pix_desc))) {
-        enum AVPixelFormat av_unused pix_fmt = av_pix_fmt_desc_get_id(pix_desc);
+        enum AVPixelFormat pix_fmt = av_pix_fmt_desc_get_id(pix_desc);
         av_log(NULL, AV_LOG_ERROR, "%c%c%c%c%c %-16s       %d            %3d      %d",
                sws_isSupportedInput (pix_fmt)              ? 'I' : '.',
                sws_isSupportedOutput(pix_fmt)              ? 'O' : '.',

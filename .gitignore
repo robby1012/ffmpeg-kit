@@ -3,3 +3,10 @@
 /prebuilt/
 .DS_Store
 .idea
+src/
+.github/
+.vscode/
+*.o
+*.exe
+*.class
+*.pyc

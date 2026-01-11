@@ -32,9 +32,9 @@ get_library_source() {
     SOURCE_TYPE="TAG"
     ;;
   ffmpeg)
-    SOURCE_REPO_URL="https://github.com/arthenica/FFmpeg"
-    SOURCE_ID="n6.0"
-    SOURCE_TYPE="TAG"
+    SOURCE_REPO_URL="https://github.com/robby1012/FFmpeg"
+    SOURCE_ID="ffmpeg-v8"
+    SOURCE_TYPE="BRANCH"
     ;;
   fontconfig)
     SOURCE_REPO_URL="https://github.com/arthenica/fontconfig"
